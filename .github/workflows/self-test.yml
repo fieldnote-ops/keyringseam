@@ -58,10 +58,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
       - id: smoke
         continue-on-error: ${{ matrix.experimental }}
-        uses: fieldnote-ops/harnessproof@6f6a4d1c7c9c448742f39a64a67dc5d22255b7aa
+        uses: fieldnote-ops/harnessproof@7b24a3f2f506c296d3a331e399586afda97b526c
         with:
           plugin_path: .
           dsh_version: ${{ matrix.dsh_version }}

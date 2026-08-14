@@ -8,15 +8,15 @@
       "target_path": "LICENSE"
     },
     "README.md": {
-      "bytes": 3840,
+      "bytes": 4004,
       "mode": "0644",
-      "sha256": "a3ce2d0696d3059245363094e213e758a8f35f38f7d908e57ae4ec6e135f4d1d",
+      "sha256": "598e5b25f001eb79c09d22068aeb6b18bb2ec751d19cb49994307eb95ca9f982",
       "target_path": "README.md"
     },
     "README.zh-CN.md": {
-      "bytes": 3309,
+      "bytes": 3446,
       "mode": "0644",
-      "sha256": "7b2701d3dc3a8e3574dd340e2b5d9715d3133222f9318c51e1fa64bc808569e2",
+      "sha256": "58034622238f40065e15f367d5fa51a8c12243b3cd2ad534190d5c8797015620",
       "target_path": "README.zh-CN.md"
     },
     "SECURITY.md": {
@@ -38,9 +38,9 @@
       "target_path": "cordis.patch.yml"
     },
     "github/workflows/self-test.yml": {
-      "bytes": 2189,
+      "bytes": 2169,
       "mode": "0644",
-      "sha256": "b36eda3905a9a7ebfae5a1ff5290458b3ff7491e6adb3baed7f17940e1cb836e",
+      "sha256": "b967ffe3c9dbd9136f34eb859ebde6806068bdb8ab2b5f0570e353965f436b91",
       "target_path": ".github/workflows/self-test.yml"
     },
     "gitignore": {
@@ -58,13 +58,13 @@
     "package-lock.json": {
       "bytes": 3569,
       "mode": "0644",
-      "sha256": "6ec3493adac7236a80efc24f347ad750dd4269763be8c4c3b4e00b895f653aaf",
+      "sha256": "a5d3c1866cc88db94f6afb7653c654abcfdff2a47c4c93698991755b35c51a76",
       "target_path": "package-lock.json"
     },
     "package.json": {
       "bytes": 1334,
       "mode": "0644",
-      "sha256": "0b61a8ead00726a9a91c899f7454a61fa858509653fc9192af023cf8a9d5f2bb",
+      "sha256": "3da3d5fb6ffda494d32a0210508a2b8d6df29099bb2b5c222bba475c627ac69b",
       "target_path": "package.json"
     },
     "scripts/build-helper.sh": {
@@ -143,5 +143,5 @@
   "product": "KeyringSeam",
   "public_identity": "FIELD NOTE",
   "schema_version": 1,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

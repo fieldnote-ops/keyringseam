@@ -20,6 +20,7 @@ KeyringSeam 是 **FIELD NOTE** 的独立、AI 辅助开源项目，与 DeepSeek 
 - 8 项 provider、存储和原生 helper 测试通过；
 - 一次可丢弃的真实 Keychain 写入、精确读取、存在检查、删除和删除后不存在闭环通过并已清理；
 - 在隔离的 DSH `0.1.0-rc.6` consumer 中完成 `plugin add`、组合配置、Web 启动和 HTTP 200；
+- 托管 consumer matrix 通过 HarnessProof 在隔离副本中安装锁定依赖，再检查 DSH rc.6、`latest` 与实验性 `next`；
 - 通用 helper 的 Apple Silicon 与 Intel slice 均已在本机执行。
 - 当前 helper 已使用 Developer ID Application、Hardened Runtime 和安全时间戳签名；Apple 公证提交 `4a707bd7-4d84-4310-acf1-71d37c3dcebb` 已无问题通过，票据覆盖两个架构的精确 CDHash。
 
