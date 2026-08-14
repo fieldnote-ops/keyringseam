@@ -1,0 +1,6 @@
+- id: credentials
+  name: '@deepseek-ai/dsh-credentials-local'
+  disabled: true
+- insert:
+    - id: credentials-keyring
+      name: keyringseam

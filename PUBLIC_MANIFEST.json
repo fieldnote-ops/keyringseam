@@ -1,0 +1,147 @@
+{
+  "distribution": "public GitHub source repository with signed macOS helper",
+  "files": {
+    "LICENSE": {
+      "bytes": 1067,
+      "mode": "0644",
+      "sha256": "d6409fc30d7a7499f1e9843c41adb84bd89a16fe67fbf3d920c56c387e2c7208",
+      "target_path": "LICENSE"
+    },
+    "README.md": {
+      "bytes": 3840,
+      "mode": "0644",
+      "sha256": "a3ce2d0696d3059245363094e213e758a8f35f38f7d908e57ae4ec6e135f4d1d",
+      "target_path": "README.md"
+    },
+    "README.zh-CN.md": {
+      "bytes": 3309,
+      "mode": "0644",
+      "sha256": "7b2701d3dc3a8e3574dd340e2b5d9715d3133222f9318c51e1fa64bc808569e2",
+      "target_path": "README.zh-CN.md"
+    },
+    "SECURITY.md": {
+      "bytes": 808,
+      "mode": "0644",
+      "sha256": "e18eaf46fcab146ac54821effce772b1aa30484fbb77d1ade600464d4d7d9d32",
+      "target_path": "SECURITY.md"
+    },
+    "bin/keyringseam-helper": {
+      "bytes": 188272,
+      "mode": "0755",
+      "sha256": "aa4dbe466baee0e87259b038825765b7e8109497ff76212f57a328e47bca69fc",
+      "target_path": "bin/keyringseam-helper"
+    },
+    "cordis.patch.yml": {
+      "bytes": 144,
+      "mode": "0644",
+      "sha256": "fc089aea673bbf0785fa716dbd2eafde6edc8d1faf2bed6248325b6195c17cd4",
+      "target_path": "cordis.patch.yml"
+    },
+    "github/workflows/self-test.yml": {
+      "bytes": 2031,
+      "mode": "0644",
+      "sha256": "c08d4b19724772b86ee4135c8c4129712e8e7e71bf749d371b4805894cf66619",
+      "target_path": ".github/workflows/self-test.yml"
+    },
+    "gitignore": {
+      "bytes": 48,
+      "mode": "0644",
+      "sha256": "e4e2a948ff2e0df9d4c1d310ab6a21c7871e04be6ea3d96a2caa850d83d1b2fd",
+      "target_path": ".gitignore"
+    },
+    "index.js": {
+      "bytes": 4697,
+      "mode": "0644",
+      "sha256": "bc6a02e25df73f6b9356167224bb00faf10493619adbc33986cbece8d0eeb20a",
+      "target_path": "index.js"
+    },
+    "package-lock.json": {
+      "bytes": 3569,
+      "mode": "0644",
+      "sha256": "94da5b3071b9ad13281617879d916e110f92921085fabf613debbc6a52ca611e",
+      "target_path": "package-lock.json"
+    },
+    "package.json": {
+      "bytes": 1334,
+      "mode": "0644",
+      "sha256": "dcfc6e87da8b44452ce3e0fa3ceac9fbf15ae8d41c9cd822f319b494fca92644",
+      "target_path": "package.json"
+    },
+    "scripts/build-helper.sh": {
+      "bytes": 993,
+      "mode": "0755",
+      "sha256": "6d5433a94853fdb8634ac506768a50a5ef05d16d94e57371b1297a38b2dd2dac",
+      "target_path": "scripts/build-helper.sh"
+    },
+    "scripts/notarize-helper.sh": {
+      "bytes": 1503,
+      "mode": "0755",
+      "sha256": "2f7e91e71231d234a76d1cde14e6e4334b39eb73ed13d24150495a4691618f38",
+      "target_path": "scripts/notarize-helper.sh"
+    },
+    "scripts/sign-helper.sh": {
+      "bytes": 506,
+      "mode": "0755",
+      "sha256": "c634d18f96fed0dea766db4bef1cb5e5fe5254831e521a50ef33c400d234a87b",
+      "target_path": "scripts/sign-helper.sh"
+    },
+    "scripts/verify-helper.mjs": {
+      "bytes": 1620,
+      "mode": "0644",
+      "sha256": "dc9eef6f6349c62e1643f65e2581d44d0dc86cb55b38ec37e0dd68854cdd7129",
+      "target_path": "scripts/verify-helper.mjs"
+    },
+    "scripts/verify-notarization.mjs": {
+      "bytes": 2268,
+      "mode": "0644",
+      "sha256": "1d9956ba13c10348ec69f2dd96f95bbbaa9bee4f7ec9230414405c50d576698f",
+      "target_path": "scripts/verify-notarization.mjs"
+    },
+    "src/helper-runner.js": {
+      "bytes": 3044,
+      "mode": "0644",
+      "sha256": "d5a419de523f8ea0fe8f3f2f8ff10b29bd4f158d4386fcea7d966fdc25ffbc87",
+      "target_path": "src/helper-runner.js"
+    },
+    "src/keychain-helper.swift": {
+      "bytes": 3934,
+      "mode": "0644",
+      "sha256": "bc5ec75dd3044c94a7032cff2184e60cbe255d961014c93082e1ba3b7dacdfc6",
+      "target_path": "src/keychain-helper.swift"
+    },
+    "test/helper.test.js": {
+      "bytes": 550,
+      "mode": "0644",
+      "sha256": "b9419e987053e221bb6a57933cf1ba5db9848d01c7c453940cc61d14afd8255b",
+      "target_path": "test/helper.test.js"
+    },
+    "test/provider.test.js": {
+      "bytes": 2069,
+      "mode": "0644",
+      "sha256": "2decd790219d412ea6b2b7f25fbb6111921ebb3682afac709c652280ac32ddfa",
+      "target_path": "test/provider.test.js"
+    },
+    "test/store.test.js": {
+      "bytes": 1795,
+      "mode": "0644",
+      "sha256": "bb8d80ec1f0e1911f42f7658a0a79a19ce4de27d191281ce5657d5eb91df92c4",
+      "target_path": "test/store.test.js"
+    }
+  },
+  "helper": {
+    "architectures": "arm64,x86_64",
+    "cdhashes": {
+      "arm64": "52aea648adfae1b497dcf1e23c478bd4f5cebf57",
+      "x86_64": "e518d4189782c464ba580609641733bd2eb09ca9"
+    },
+    "notarization": "Accepted",
+    "sha256": "aa4dbe466baee0e87259b038825765b7e8109497ff76212f57a328e47bca69fc",
+    "signature": "Developer ID Application + Hardened Runtime",
+    "submission_id": "4a707bd7-4d84-4310-acf1-71d37c3dcebb",
+    "ticket_delivery": "published online; standalone Mach-O tickets cannot be stapled"
+  },
+  "product": "KeyringSeam",
+  "public_identity": "FIELD NOTE",
+  "schema_version": 1,
+  "version": "0.1.0"
+}

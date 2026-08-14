@@ -1,0 +1,66 @@
+name: Self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-and-universal-binary:
+    runs-on: macos-14
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:helper
+      - run: npm run check
+      - name: Execute the Intel slice through Rosetta
+        run: printf '%s' '{"operation":"has","service":"org.fieldnote.keyringseam.ci","account":"ABSENT"}' | arch -x86_64 ./bin/keyringseam-helper
+
+  committed-release-signature:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-14
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: KEYRINGSEAM_REQUIRE_DEVELOPER_ID=1 npm run verify:helper
+
+  consumer-smoke:
+    runs-on: macos-14
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dsh_version: 0.1.0-rc.6
+            experimental: false
+          - dsh_version: latest
+            experimental: false
+          - dsh_version: next
+            experimental: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: smoke
+        continue-on-error: ${{ matrix.experimental }}
+        uses: fieldnote-ops/harnessproof@6f6a4d1c7c9c448742f39a64a67dc5d22255b7aa
+        with:
+          plugin_path: .
+          dsh_version: ${{ matrix.dsh_version }}
+          report_path: compat-output/dsh-${{ matrix.dsh_version }}.json
+          boot_timeout_seconds: '45'
+      - if: ${{ !matrix.experimental && steps.smoke.outcome != 'success' }}
+        run: exit 1

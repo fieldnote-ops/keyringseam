@@ -1,0 +1,53 @@
+{
+  "name": "keyringseam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A macOS Keychain-backed CredentialProvider for agent harnesses, initially compatible with DeepSeek Harness.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "src",
+    "scripts/verify-helper.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:helper": "sh scripts/build-helper.sh",
+    "test": "node --test test/*.test.js",
+    "verify:helper": "node scripts/verify-helper.mjs",
+    "check": "npm test && npm run verify:helper && npm pack --dry-run",
+    "prepack": "npm run verify:helper"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-credentials": ">=0.0.1-rc.1 <0.2.0",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-credentials": "0.0.1-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
