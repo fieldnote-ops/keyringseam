@@ -54,6 +54,11 @@ jobs:
             experimental: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
       - id: smoke
         continue-on-error: ${{ matrix.experimental }}
         uses: fieldnote-ops/harnessproof@6f6a4d1c7c9c448742f39a64a67dc5d22255b7aa

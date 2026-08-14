@@ -38,9 +38,9 @@
       "target_path": "cordis.patch.yml"
     },
     "github/workflows/self-test.yml": {
-      "bytes": 2031,
+      "bytes": 2189,
       "mode": "0644",
-      "sha256": "c08d4b19724772b86ee4135c8c4129712e8e7e71bf749d371b4805894cf66619",
+      "sha256": "b36eda3905a9a7ebfae5a1ff5290458b3ff7491e6adb3baed7f17940e1cb836e",
       "target_path": ".github/workflows/self-test.yml"
     },
     "gitignore": {
@@ -58,13 +58,13 @@
     "package-lock.json": {
       "bytes": 3569,
       "mode": "0644",
-      "sha256": "94da5b3071b9ad13281617879d916e110f92921085fabf613debbc6a52ca611e",
+      "sha256": "6ec3493adac7236a80efc24f347ad750dd4269763be8c4c3b4e00b895f653aaf",
       "target_path": "package-lock.json"
     },
     "package.json": {
       "bytes": 1334,
       "mode": "0644",
-      "sha256": "dcfc6e87da8b44452ce3e0fa3ceac9fbf15ae8d41c9cd822f319b494fca92644",
+      "sha256": "0b61a8ead00726a9a91c899f7454a61fa858509653fc9192af023cf8a9d5f2bb",
       "target_path": "package.json"
     },
     "scripts/build-helper.sh": {
@@ -143,5 +143,5 @@
   "product": "KeyringSeam",
   "public_identity": "FIELD NOTE",
   "schema_version": 1,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
