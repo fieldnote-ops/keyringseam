@@ -1,6 +1,6 @@
 # Agent isolation design
 
-Status: `0.2.0-rc.1` candidate; the provider now uses the fail-closed Broker by default. Local acceptance and Apple distribution gates pass; the deterministic public archive is the remaining publication gate.
+Status: `0.2.0-rc.1` public release candidate; the provider now uses the fail-closed Broker by default. Local acceptance, Apple distribution gates, public publication, and archive hash re-verification pass. The 3-machine/24-hour external acceptance round is intentionally deferred.
 
 ## Security objective
 

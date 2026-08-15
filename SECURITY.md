@@ -1,6 +1,6 @@
 # Security
 
-The public v0.1.3 release is storage hygiene only and is not an Agent-isolation boundary. The `0.2.0-rc.1` development candidate uses a provisioned, Developer ID-signed, notarized Broker app and a private Data Protection Keychain access group.
+The public `v0.1.3` release is storage hygiene only and is not an Agent-isolation boundary. The public `v0.2.0-rc.1` release candidate uses a provisioned, Developer ID-signed, notarized Broker app and a private Data Protection Keychain access group. The 3-machine/24-hour external acceptance round is deferred; this release does not claim independent security review or independent-user adoption.
 
 The security objective is narrow: a same-user model-launched process must not retrieve a managed credential without a contemporaneous explicit user authorization. The trusted Harness host and in-process plugins are intentionally allowed to receive a credential through `ctx.credentials.resolve()`.
 

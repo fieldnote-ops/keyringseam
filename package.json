@@ -26,12 +26,12 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh-CN.md",
+    "CHANGELOG.md",
     "SECURITY.md",
     "LICENSE"
   ],
   "scripts": {
     "build:broker": "sh scripts/build-broker.sh",
-    "build:helper": "sh scripts/build-helper.sh",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "typecheck:broker": "xcrun swiftc -warnings-as-errors -typecheck src/keyringseam-broker.swift",
     "verify:broker": "node scripts/verify-broker.mjs",

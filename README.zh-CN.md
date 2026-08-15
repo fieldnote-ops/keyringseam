@@ -4,7 +4,7 @@
 
 KeyringSeam 是面向 DeepSeek Harness `ctx.credentials` 接缝的独立 macOS 凭证提供方。`0.2.0-rc.1` 候选版本用 Developer ID 签名并经 Apple 公证的 Broker app 替换旧的 file-Keychain helper：受管值写入私有 Data Protection Keychain access group，执行 `get`、`set`、`unset` 前都要求设备所有者明确认证。
 
-> **发布状态：** Agent 隔离本机验收、DSH consumer 启动、Apple 公证、staple、Gatekeeper 以及 quarantine 下的原生/Intel 启动均已通过。确定性公开归档仍在本机冻结；已发布的 v0.1.3 仍是旧的存储增强版本，不能描述为 Agent 隔离。
+> **发布状态：** `v0.2.0-rc.1` 已作为公开候选版发布。Agent 隔离本机验收、DSH consumer 启动、Apple 公证、staple、Gatekeeper、quarantine 下的原生/Intel 启动以及公开归档哈希复核均已通过。三台机器/24 小时外部验收暂缓；不宣称独立安全审计或陌生用户已采用。已发布的 v0.1.3 仍是旧的存储增强版本，不能描述为 Agent 隔离。
 
 KeyringSeam 是 **FIELD NOTE** 独立、AI 辅助的开源项目，与 DeepSeek 或 Apple 无隶属、赞助或背书关系。DeepSeek Harness 仅用于说明兼容性；macOS 和 Keychain 是 Apple 商标。
 
@@ -20,7 +20,7 @@ KeyringSeam 是 **FIELD NOTE** 独立、AI 辅助的开源项目，与 DeepSeek 
 
 这不是独立安全审计，也不代表陌生用户已采用。
 
-## 发布后安装
+## 安装公开候选版
 
 `dsh` 不是系统全局命令。请在运行 Harness 的环境中安装固定 preview CLI 与 `pnpm`：
 
@@ -30,7 +30,13 @@ dsh --version
 pnpm --version
 ```
 
-`0.2.0-rc.1` 尚未公开发布。公开归档与 tag 完成前，不要用本地候选包承载真实凭证。此前公开命令明确仍是旧架构：
+请安装公开的固定候选版本。首次运行建议使用一次性凭证，并在使用生产凭证前检查生成的 profile diff：
+
+```sh
+dsh plugin --profile web add github:fieldnote-ops/keyringseam#v0.2.0-rc.1
+```
+
+此前的 `v0.1.3` 命令仍可用于回滚，但明确属于旧的文件存储架构：
 
 ```sh
 dsh plugin --profile web add github:fieldnote-ops/keyringseam#v0.1.3

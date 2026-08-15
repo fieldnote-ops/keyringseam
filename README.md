@@ -4,7 +4,7 @@
 
 KeyringSeam is an independently maintained macOS credential provider for the DeepSeek Harness `ctx.credentials` seam. The `0.2.0-rc.1` candidate replaces the legacy file-Keychain helper with a Developer ID-signed, notarized Broker app that stores managed values in a private Data Protection Keychain access group and asks for explicit device-owner authentication before `get`, `set`, or `unset`.
 
-> **Release status:** local Agent-isolation acceptance, DSH consumer boot, Apple notarization, stapling, Gatekeeper, and quarantined native/Intel launches have passed. The deterministic public archive is still frozen locally; the published v0.1.3 tag remains the legacy storage-only release and must not be described as Agent isolation.
+> **Release status:** `v0.2.0-rc.1` is a public release candidate. Local Agent-isolation acceptance, DSH consumer boot, Apple notarization, stapling, Gatekeeper, quarantined native/Intel launches, and public archive hash verification have passed. The 3-machine/24-hour external acceptance round is intentionally deferred; independent security review and independent-user adoption are not claimed. The published v0.1.3 tag remains the legacy storage-only release and must not be described as Agent isolation.
 
 [简体中文](README.zh-CN.md)
 
@@ -22,7 +22,7 @@ KeyringSeam is an independent, AI-assisted open-source project by **FIELD NOTE**
 
 Independent security review and independent-user adoption are not claimed.
 
-## Install after publication
+## Install the public release candidate
 
 `dsh` is not a system-global command. Install the pinned preview CLI and `pnpm` in the environment where you will run Harness:
 
@@ -32,7 +32,13 @@ dsh --version
 pnpm --version
 ```
 
-The `0.2.0-rc.1` tag is not public yet. Do not install the local candidate with real credentials until the release archive and tag are published. The previous public command remains explicitly legacy:
+Install the pinned public release candidate. Use a disposable credential for the first run and review the generated profile diff before using a production credential:
+
+```sh
+dsh plugin --profile web add github:fieldnote-ops/keyringseam#v0.2.0-rc.1
+```
+
+The previous `v0.1.3` command remains available for rollback and is explicitly legacy storage-only:
 
 ```sh
 dsh plugin --profile web add github:fieldnote-ops/keyringseam#v0.1.3
