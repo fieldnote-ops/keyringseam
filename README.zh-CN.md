@@ -1,10 +1,22 @@
 # KeyringSeam
 
+[![Self-test](https://github.com/fieldnote-ops/keyringseam/actions/workflows/self-test.yml/badge.svg?branch=main)](https://github.com/fieldnote-ops/keyringseam/actions/workflows/self-test.yml)
+
 KeyringSeam 是一个实验性的 macOS Keychain 凭证提供方，使用 DeepSeek Harness 公开的 `ctx.credentials` 接缝。它会禁用默认的本地明文凭证行，插入一个 KeyringSeam provider；启动环境中的非空值仍保持只读最高优先级，受管值则保存为用户默认钥匙串中的 generic-password 项。
 
 当前版本只面向 macOS 13 及更高版本。npm 包内带有从公开 Swift 源码构建的 `arm64 + x86_64` 通用 helper，使用者不需要安装 Swift、Xcode 或 Apple 命令行开发工具。
 
 KeyringSeam 是 **FIELD NOTE** 的独立、AI 辅助开源项目，与 DeepSeek 或 Apple 无隶属、赞助或背书关系。DeepSeek Harness 仅用于说明兼容性；macOS 和 Keychain 是 Apple 的商标。
+
+## 首屏证据
+
+| 维度 | 已验证行为 |
+| --- | --- |
+| secret 传输 | 固定的包内 helper 从 stdin 读取有界 JSON 请求；secret 不进入 shell 命令或进程参数。 |
+| 使用者运行时 | 通用 helper 直接调用 Apple Security framework；使用者不需要 Swift、Xcode、Apple 命令行开发工具或 `/usr/bin/security` CLI。 |
+| 二进制来源 | 精确的 `arm64 + x86_64` helper 使用 Developer ID、Hardened Runtime 和安全时间戳签名；对应 Apple 公证票据已接受。 |
+| Harness 集成 | bundle 精确替换 `credentials` 行，并保留非空环境变量作为只读最高优先级来源。 |
+| 兼容性证据 | 一次可丢弃真实 Keychain 闭环、隔离 DSH rc.6 启动以及托管 rc.6/`latest`/`next` consumer job 均已通过。 |
 
 ## 安全边界
 
@@ -29,8 +41,10 @@ KeyringSeam 是 **FIELD NOTE** 的独立、AI 辅助开源项目，与 DeepSeek 
 ## 安装
 
 ```sh
-dsh plugin --profile web add github:fieldnote-ops/keyringseam
+dsh plugin --profile web add github:fieldnote-ops/keyringseam#15b33d29796cfb2417f9cb8cca940c805f5fc9f6
 ```
+
+上述完整 commit 是上一份已公开验证的运行时版本。可以查看 `main` 的持续开发，但真实凭证进入范围时应固定到已审阅 commit。
 
 KeyringSeam 会有意替换 `credentials` bundle row；对真实凭证启用前，请先检查生成的 profile diff。当前版本仅支持 macOS 13 及以上。
 

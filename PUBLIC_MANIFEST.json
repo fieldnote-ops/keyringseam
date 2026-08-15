@@ -8,15 +8,15 @@
       "target_path": "LICENSE"
     },
     "README.md": {
-      "bytes": 4004,
+      "bytes": 5330,
       "mode": "0644",
-      "sha256": "598e5b25f001eb79c09d22068aeb6b18bb2ec751d19cb49994307eb95ca9f982",
+      "sha256": "9d23d764bb469492a9eb69cdd35501e331b11b63d1ee52ee4b0d4779083f7b0f",
       "target_path": "README.md"
     },
     "README.zh-CN.md": {
-      "bytes": 3446,
+      "bytes": 4643,
       "mode": "0644",
-      "sha256": "58034622238f40065e15f367d5fa51a8c12243b3cd2ad534190d5c8797015620",
+      "sha256": "d987bb0fc84d06b0113db787d569ba0077aec2f1345759a9c7305d840c39293a",
       "target_path": "README.zh-CN.md"
     },
     "SECURITY.md": {
@@ -40,7 +40,7 @@
     "github/workflows/self-test.yml": {
       "bytes": 2169,
       "mode": "0644",
-      "sha256": "b967ffe3c9dbd9136f34eb859ebde6806068bdb8ab2b5f0570e353965f436b91",
+      "sha256": "fee9d0a718e101b75db4a3663162f13c212075ba81e2b3799b9abb289c76d3b1",
       "target_path": ".github/workflows/self-test.yml"
     },
     "gitignore": {
@@ -58,13 +58,13 @@
     "package-lock.json": {
       "bytes": 3569,
       "mode": "0644",
-      "sha256": "a5d3c1866cc88db94f6afb7653c654abcfdff2a47c4c93698991755b35c51a76",
+      "sha256": "96c55fefda991effb7389707dae9500aba0647a2d5043d8e30bd55297edab8d9",
       "target_path": "package-lock.json"
     },
     "package.json": {
       "bytes": 1334,
       "mode": "0644",
-      "sha256": "3da3d5fb6ffda494d32a0210508a2b8d6df29099bb2b5c222bba475c627ac69b",
+      "sha256": "cabbed923738ca6fada652734f3f00b8b6fbc4c052cac7d4598d16ff77e29e67",
       "target_path": "package.json"
     },
     "scripts/build-helper.sh": {
@@ -143,5 +143,5 @@
   "product": "KeyringSeam",
   "public_identity": "FIELD NOTE",
   "schema_version": 1,
-  "version": "0.1.2"
+  "version": "0.1.3"
 }
