@@ -10,20 +10,21 @@ fi
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 profile=$1
 output_dir=$2
-helper="$project_dir/bin/keyringseam-helper"
-
-KEYRINGSEAM_REQUIRE_DEVELOPER_ID=1 node "$project_dir/scripts/verify-helper.mjs"
-mkdir -p "$output_dir"
-archive="$output_dir/keyringseam-helper-notarization.zip"
+app="$project_dir/broker/KeyringSeamBroker.app"
+archive="$output_dir/keyringseam-broker-notarization.zip"
 result="$output_dir/notarization-result.json"
 log="$output_dir/notarization-log.json"
+
+node "$project_dir/scripts/verify-broker.mjs"
+mkdir -p "$output_dir"
 for output_path in "$archive" "$result" "$log"; do
   if [ -e "$output_path" ]; then
     printf 'Refusing to overwrite existing notarization output: %s\n' "$output_path" >&2
     exit 73
   fi
 done
-/usr/bin/ditto -c -k --keepParent "$helper" "$archive"
+
+/usr/bin/ditto -c -k --keepParent "$app" "$archive"
 xcrun notarytool submit "$archive" \
   --keychain-profile "$profile" \
   --wait \
@@ -37,8 +38,10 @@ if [ "$status" != "Accepted" ] || [ -z "$submission_id" ]; then
 fi
 
 xcrun notarytool log "$submission_id" --keychain-profile "$profile" "$log"
-node "$project_dir/scripts/verify-notarization.mjs" "$result" "$log" "$helper"
+xcrun stapler staple "$app"
+node "$project_dir/scripts/verify-broker-notarization.mjs" "$result" "$log" "$app"
 
-printf 'Apple accepted submission %s for %s\n' "$submission_id" "$archive"
+printf 'Apple accepted and stapled submission %s\n' "$submission_id"
+printf 'Submitted archive: %s\n' "$archive"
 printf 'Structured result: %s\n' "$result"
 printf 'Structured log: %s\n' "$log"

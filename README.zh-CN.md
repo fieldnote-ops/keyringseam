@@ -2,72 +2,65 @@
 
 [![Self-test](https://github.com/fieldnote-ops/keyringseam/actions/workflows/self-test.yml/badge.svg?branch=main)](https://github.com/fieldnote-ops/keyringseam/actions/workflows/self-test.yml)
 
-KeyringSeam 是一个实验性的 macOS Keychain 凭证提供方，使用 DeepSeek Harness 公开的 `ctx.credentials` 接缝。它会禁用默认的本地明文凭证行，插入一个 KeyringSeam provider；启动环境中的非空值仍保持只读最高优先级，受管值则保存为用户默认钥匙串中的 generic-password 项。
+KeyringSeam 是面向 DeepSeek Harness `ctx.credentials` 接缝的独立 macOS 凭证提供方。`0.2.0-rc.1` 候选版本用 Developer ID 签名并经 Apple 公证的 Broker app 替换旧的 file-Keychain helper：受管值写入私有 Data Protection Keychain access group，执行 `get`、`set`、`unset` 前都要求设备所有者明确认证。
 
-当前版本只面向 macOS 13 及更高版本。npm 包内带有从公开 Swift 源码构建的 `arm64 + x86_64` 通用 helper，使用者不需要安装 Swift、Xcode 或 Apple 命令行开发工具。
+> **发布状态：** Agent 隔离本机验收、DSH consumer 启动、Apple 公证、staple、Gatekeeper 以及 quarantine 下的原生/Intel 启动均已通过。确定性公开归档仍在本机冻结；已发布的 v0.1.3 仍是旧的存储增强版本，不能描述为 Agent 隔离。
 
-KeyringSeam 是 **FIELD NOTE** 的独立、AI 辅助开源项目，与 DeepSeek 或 Apple 无隶属、赞助或背书关系。DeepSeek Harness 仅用于说明兼容性；macOS 和 Keychain 是 Apple 的商标。
+KeyringSeam 是 **FIELD NOTE** 独立、AI 辅助的开源项目，与 DeepSeek 或 Apple 无隶属、赞助或背书关系。DeepSeek Harness 仅用于说明兼容性；macOS 和 Keychain 是 Apple 商标。
 
 ## 首屏证据
 
 | 维度 | 已验证行为 |
 | --- | --- |
-| secret 传输 | 固定的包内 helper 从 stdin 读取有界 JSON 请求；secret 不进入 shell 命令或进程参数。 |
-| 使用者运行时 | 通用 helper 直接调用 Apple Security framework；使用者不需要 Swift、Xcode、Apple 命令行开发工具或 `/usr/bin/security` CLI。 |
-| 二进制来源 | 精确的 `arm64 + x86_64` helper 使用 Developer ID、Hardened Runtime 和安全时间戳签名；对应 Apple 公证票据已接受。 |
-| Harness 集成 | bundle 精确替换 `credentials` 行，并保留非空环境变量作为只读最高优先级来源。 |
-| 兼容性证据 | 一次可丢弃真实 Keychain 闭环、隔离 DSH rc.6 启动以及托管 rc.6/`latest`/`next` consumer job 均已通过。 |
+| Broker 边界 | 持久 stdin/stdout framing、空子进程环境、不使用带 secret 的 argv、有界请求/响应、串行操作与生命周期销毁。 |
+| 钥匙串策略 | 私有精确 access group `TU8DF2JWHF.org.fieldnote.keyringseam.broker`、Data Protection Keychain、仅限本机的保护属性，以及每次 secret 操作都显式要求设备所有者认证。 |
+| 同 UID 攻击 | 独立 Security.framework reader 返回 `errSecMissingEntitlement (-34018)`；`/usr/bin/security` 找不到项目；复制出的原始 Broker 被拒绝；取消直接调用返回 `-128` 且没有 value。 |
+| 二进制来源 | 通用 `arm64 + x86_64` Developer ID、Hardened Runtime、安全时间戳、嵌入 profile、Apple 公证 `8941cae5-75a5-4f1c-bdfb-998d1ce578c3`、staple、Gatekeeper 与 quarantine 启动均已验证。 |
+| Harness 集成 | 隔离 DSH `0.1.0-rc.6` 完成 `plugin add`、组合配置替换、Web HTTP 200 启动；DSH bash tool 尝试读取时 fail-closed 且未返回 value。 |
 
-## 安全边界
+这不是独立安全审计，也不代表陌生用户已采用。
 
-- secret 通过 stdin 发送给固定的包内 helper，不进入 shell、argv 或 DSH 配置文件。
-- helper 直接调用 Apple Security framework；执行超时且 stdout/stderr 有 1 MiB 上限。
-- Harness host 和拥有同等用户权限的其他进程仍位于信任边界内；KeyringSeam 改变存储位置，并不能把不可信宿主变安全。
-- 环境变量覆盖 Keychain 项；被覆盖时 `set`/`unset` 会明确失败，不会静默写入另一个来源。
-- v0.1 只接受单行非空凭证。
-- 新建受管项不参与同步、仅限本机，并且只在用户钥匙串已解锁时可用；请求上限为 64 KiB，单个 v0.1 凭证上限为 16 KiB UTF-8。
+## 发布后安装
 
-## 当前证据
-
-- 8 项 provider、存储和原生 helper 测试通过；
-- 一次可丢弃的真实 Keychain 写入、精确读取、存在检查、删除和删除后不存在闭环通过并已清理；
-- 在隔离的 DSH `0.1.0-rc.6` consumer 中完成 `plugin add`、组合配置、Web 启动和 HTTP 200；
-- 托管 consumer matrix 通过 HarnessProof 在隔离副本中安装锁定依赖，再检查 DSH rc.6、`latest` 与实验性 `next`；
-- 通用 helper 的 Apple Silicon 与 Intel slice 均已在本机执行。
-- 当前 helper 已使用 Developer ID Application、Hardened Runtime 和安全时间戳签名；Apple 公证提交 `4a707bd7-4d84-4310-acf1-71d37c3dcebb` 已无问题通过，票据覆盖两个架构的精确 CDHash。
-
-上述证据不是独立安全审计，也不代表陌生用户采用；当前也不宣称支持非 macOS 后端。
-
-## 安装
+`dsh` 不是系统全局命令。请在运行 Harness 的环境中安装固定 preview CLI 与 `pnpm`：
 
 ```sh
-dsh plugin --profile web add github:fieldnote-ops/keyringseam#15b33d29796cfb2417f9cb8cca940c805f5fc9f6
+npm install --global pnpm @deepseek-ai/dsh@0.1.0-rc.6
+dsh --version
+pnpm --version
 ```
 
-上述完整 commit 是上一份已公开验证的运行时版本。可以查看 `main` 的持续开发，但真实凭证进入范围时应固定到已审阅 commit。
+`0.2.0-rc.1` 尚未公开发布。公开归档与 tag 完成前，不要用本地候选包承载真实凭证。此前公开命令明确仍是旧架构：
 
-KeyringSeam 会有意替换 `credentials` bundle row；对真实凭证启用前，请先检查生成的 profile diff。当前版本仅支持 macOS 13 及以上。
+```sh
+dsh plugin --profile web add github:fieldnote-ops/keyringseam#v0.1.3
+```
 
-## 维护者构建
+## 安全设计
+
+- provider 生命周期内只启动一个固定、已签名的 Broker app，通过匿名管道通信；不传递 host 环境，也不把 secret 放进命令行参数。
+- 每次 `get`、`set`、`unset` 都显式认证。取消、超时、entitlement 缺失、签名无效、钥匙串锁定、framing 损坏和原生错误都会返回错误；没有明文或旧 helper 回退。
+- Broker 面向 macOS 13 及以上，包含 Apple Silicon 与 Intel slice。使用者运行时不需要 Swift、Xcode 或 Apple 命令行开发工具。
+- 环境变量仍是只读最高优先级；项目与用户 `.env` fallback 仍低于受管 Keychain 来源。
+- 用户主动批准意外认证窗口、被攻陷的 macOS 账户、对可信 Harness host 的调试权限，以及可信 host 本身，都不在边界内。
+
+## 维护者验证
 
 ```sh
 npm ci
-npm run build:helper
 npm run check
+node scripts/broker-architecture-smoke.mjs native
+node scripts/broker-architecture-smoke.mjs x86_64
 ```
 
-发布签名使用明确的 Developer ID 身份：
+构建新 Broker 必须使用精确 Developer ID 身份与批准的 provisioning profile：
 
 ```sh
-./scripts/sign-helper.sh "Developer ID Application: Legal Name (TEAMID)"
+KEYRINGSEAM_SIGN_IDENTITY='Developer ID Application: Legal Name (TEAMID)' \
+KEYRINGSEAM_PROVISIONING_PROFILE='/absolute/path/to/profile.provisionprofile' \
+npm run build:broker
 ```
 
-公证使用保存在本机钥匙串里的 `notarytool` profile，并保存 Apple 的结果与完整提交日志：
+公证使用本机钥匙串中的 `keyringseam-notary` profile，通过 `scripts/notarize-broker.sh` 完成；不得绕过安全时间戳或 staple 验证。
 
-```sh
-./scripts/notarize-helper.sh keyringseam-notary /absolute/output-directory
-```
-
-验证器会把 Apple 票据中的 `arm64` 与 `x86_64` CDHash 和当前 helper 精确比对。Apple 会在线发布独立二进制的票据，但目前不能把票据直接 staple 到独立 Mach-O；参见 [Apple 公证工作流文档](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)。
-
-不要在 issue、日志或安全报告中提交真实 secret、Keychain dump、账户标识或私有模型配置。
+详见 [Agent 隔离设计](docs/AGENT_ISOLATION.md) 与 [SECURITY.md](SECURITY.md)。

@@ -3,6 +3,8 @@ name: Self-test
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '17 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -13,23 +15,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  source-and-universal-binary:
+  source-and-universal-broker:
     runs-on: macos-14
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        node_version: ['22.19', '24']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
-          node-version: '24'
+          node-version: ${{ matrix.node_version }}
           cache: npm
       - run: npm ci
-      - run: npm run build:helper
       - run: npm run check
-      - name: Execute the Intel slice through Rosetta
-        run: printf '%s' '{"operation":"has","service":"org.fieldnote.keyringseam.ci","account":"ABSENT"}' | arch -x86_64 ./bin/keyringseam-helper
+      - name: Execute the native broker protocol
+        run: node scripts/broker-architecture-smoke.mjs native
+      - name: Execute the Intel broker slice through Rosetta
+        if: ${{ runner.arch == 'ARM64' }}
+        run: node scripts/broker-architecture-smoke.mjs x86_64
 
-  committed-release-signature:
-    if: github.event_name != 'pull_request'
+  committed-broker-signature:
     runs-on: macos-14
     timeout-minutes: 3
     steps:
@@ -37,7 +44,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
-      - run: KEYRINGSEAM_REQUIRE_DEVELOPER_ID=1 npm run verify:helper
+      - run: npm run verify:broker
 
   consumer-smoke:
     runs-on: macos-14
@@ -68,3 +75,11 @@ jobs:
           boot_timeout_seconds: '45'
       - if: ${{ !matrix.experimental && steps.smoke.outcome != 'success' }}
         run: exit 1
+      - name: Preserve HarnessProof report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: keyringseam-dsh-${{ matrix.dsh_version }}-${{ github.run_id }}
+          path: compat-output/dsh-${{ matrix.dsh_version }}.json
+          if-no-files-found: warn
+          retention-days: 30

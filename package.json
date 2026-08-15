@@ -1,6 +1,6 @@
 {
   "name": "keyringseam",
-  "version": "0.1.3",
+  "version": "0.2.0-rc.1",
   "private": true,
   "description": "A macOS Keychain-backed CredentialProvider for agent harnesses, initially compatible with DeepSeek Harness.",
   "type": "module",
@@ -11,10 +11,18 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "bin",
+    "broker",
+    "docs",
     "index.js",
-    "src",
-    "scripts/verify-helper.mjs",
+    "packaging",
+    "src/broker-runner.js",
+    "src/keyringseam-broker.swift",
+    "scripts/build-broker.sh",
+    "scripts/sign-broker.mjs",
+    "scripts/verify-broker-profile.mjs",
+    "scripts/verify-broker.mjs",
+    "scripts/notarize-broker.sh",
+    "scripts/verify-broker-notarization.mjs",
     "cordis.patch.yml",
     "README.md",
     "README.zh-CN.md",
@@ -22,11 +30,13 @@
     "LICENSE"
   ],
   "scripts": {
+    "build:broker": "sh scripts/build-broker.sh",
     "build:helper": "sh scripts/build-helper.sh",
-    "test": "node --test test/*.test.js",
-    "verify:helper": "node scripts/verify-helper.mjs",
-    "check": "npm test && npm run verify:helper && npm pack --dry-run",
-    "prepack": "npm run verify:helper"
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "typecheck:broker": "xcrun swiftc -warnings-as-errors -typecheck src/keyringseam-broker.swift",
+    "verify:broker": "node scripts/verify-broker.mjs",
+    "check": "npm test && npm run typecheck:broker && npm run verify:broker && npm pack --dry-run",
+    "prepack": "npm run verify:broker"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
@@ -36,12 +46,14 @@
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-credentials": ">=0.0.1-rc.1 <0.2.0",
+    "@deepseek-ai/dsh-credentials": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.0.1-rc.3 <0.1.0 || >=0.1.0-rc.1 <0.2.0",
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-credentials": "0.0.1-rc.1",
+    "@deepseek-ai/dsh-credentials": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-launch-environment": "0.1.0-rc.6",
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "dsh": {

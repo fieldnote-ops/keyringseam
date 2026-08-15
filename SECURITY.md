@@ -1,5 +1,17 @@
 # Security
 
-KeyringSeam changes where a Harness credential is stored; it does not make an untrusted host process safe. The host and any plugin sharing its authority receive credential values when they call `ctx.credentials.resolve`.
+The public v0.1.3 release is storage hygiene only and is not an Agent-isolation boundary. The `0.2.0-rc.1` development candidate uses a provisioned, Developer ID-signed, notarized Broker app and a private Data Protection Keychain access group.
 
-Do not report a vulnerability with a real secret, Keychain dump, account identifier, or private model configuration. A disposable real-Keychain lifecycle and a clean-profile consumer boot passed locally on 2026-08-14. The package contains a universal native helper and no longer invokes `/usr/bin/swift` at runtime. The exact helper is Developer ID signed and its two architecture CDHashes are covered by an issue-free accepted Apple notarization ticket. Independent review and independent-user adoption are not claimed; these checks are evidence, not a security guarantee.
+The security objective is narrow: a same-user model-launched process must not retrieve a managed credential without a contemporaneous explicit user authorization. The trusted Harness host and in-process plugins are intentionally allowed to receive a credential through `ctx.credentials.resolve()`.
+
+The boundary fails closed on missing entitlements, invalid signatures, denied or canceled authentication, locked Keychain, malformed responses, timeouts, and Broker crashes. It never falls back to the old helper, file-based storage, plaintext, or an environment value for a managed operation.
+
+The following local evidence passed with disposable items and no recorded secret material:
+
+- signed provisioned Broker: exact App ID/profile/group, Developer ID, Hardened Runtime, secure timestamp, universal slices;
+- authenticated provider lifecycle: set, get, exact round trip, unset, post-delete absence, and clean Broker disposal;
+- independent same-UID Security.framework reader, `/usr/bin/security`, copied Broker, direct invocation cancellation, and quarantined native/Intel launch checks;
+- isolated DSH `0.1.0-rc.6` plugin installation, composed profile replacement, Web HTTP 200 boot, and a DSH bash-tool attempt that failed closed without returning a value;
+- Apple notarization accepted and stapled: `8941cae5-75a5-4f1c-bdfb-998d1ce578c3`.
+
+This is not an independent security audit. It does not cover a compromised macOS kernel, administrator access, debugger access to the trusted Harness host, a user approving an unexpected prompt, or independent-user adoption. Do not disclose real credentials, Keychain dumps, account identifiers, or private model configuration in issues or reports.
